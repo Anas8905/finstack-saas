@@ -1,6 +1,7 @@
 import React from "react";
 import HeaderBox from "../components/HeaderBox";
 import TotalBalanceBox from "../components/TotalBalanceBox";
+import RightSideBar from "../components/RightSideBar";
 
 const Home = () => {
   const loggedIn = { firstName: "Garrus" };
@@ -20,7 +21,9 @@ const Home = () => {
             totalCurrentBalance={1250.35}
           ></TotalBalanceBox>
         </header>
+        Recent transactions
       </div>
+      <RightSideBar user={loggedIn} transactions={[]} banks={[]} />
     </section>
   );
 };
