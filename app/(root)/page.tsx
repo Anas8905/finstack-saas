@@ -4,7 +4,11 @@ import TotalBalanceBox from "../components/TotalBalanceBox";
 import RightSideBar from "../components/RightSideBar";
 
 const Home = () => {
-  const loggedIn = { firstName: "Garrus" };
+  const loggedIn = {
+    firstName: "Garrus",
+    lastName: "Vakarian",
+    email: "garrus@gmail.com",
+  };
   return (
     <section className="home">
       <div className="home-content">
