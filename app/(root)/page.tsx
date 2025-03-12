@@ -3,7 +3,11 @@ import HeaderBox from "../components/HeaderBox";
 import TotalBalanceBox from "../components/TotalBalanceBox";
 
 const Home = () => {
-  const loggedIn = { firstName: "Garrus" };
+  const loggedIn = {
+    firstName: "Garrus",
+    lastName: "Vakarian",
+    email: "garrus@gmail.com",
+  };
   return (
     <section className="home">
       <div className="home-content">
