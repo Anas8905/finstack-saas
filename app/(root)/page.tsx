@@ -4,7 +4,11 @@ import TotalBalanceBox from "../components/TotalBalanceBox";
 import RightSideBar from "../components/RightSideBar";
 
 const Home = () => {
-  const loggedIn = { firstName: "Garrus" };
+  const loggedIn = {
+    firstName: "Garrus",
+    lastName: "Vakarian",
+    email: "garrus@gmail.com",
+  };
   return (
     <section className="home">
       <div className="home-content">
@@ -23,7 +27,11 @@ const Home = () => {
         </header>
         Recent transactions
       </div>
-      <RightSideBar user={loggedIn} transactions={[]} banks={[]} />
+      <RightSideBar
+        user={loggedIn}
+        transactions={[]}
+        banks={[{ currentBalance: 123.50 }, { currentBalance: 500.50 }]}
+      />
     </section>
   );
 };
