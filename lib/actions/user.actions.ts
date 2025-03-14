@@ -50,3 +50,13 @@ export async function getLoggedInUser() {
     return null;
   }
 }
+
+export const logOutAccount = async () => {
+  try {
+    const { account } = await createSessionClient();
+    (await cookies()).delete("appwrite-session");
+    await account.deleteSession("current");
+  } catch (error) {
+    return null;
+  }
+};
