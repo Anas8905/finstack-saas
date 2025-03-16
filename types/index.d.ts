@@ -14,7 +14,7 @@ declare type SignUpParams = {
   city: string;
   state: string;
   postalCode: string;
-  dateOfBirth?: string;
+  dateOfBirth: string;
   ssn: string;
   email: string;
   password: string;

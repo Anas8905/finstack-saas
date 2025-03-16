@@ -12,7 +12,7 @@ import {
 } from "plaid";
 import { plaidClient } from "../plaid";
 import { revalidatePath } from "next/cache";
-import { createDwollaCustomer } from "./dwolla.actions";
+import { addFundingSource, createDwollaCustomer } from "./dwolla.actions";
 
 const {
   APPWRITE_DATABASE_ID: DATABASE_ID,
@@ -30,8 +30,8 @@ export const signIn = async ({ email, password }: signInProps) => {
   }
 };
 
-export const signUp = async (userData: SignUpParams) => {
-  const { firstName, lastName, email, password } = userData;
+export const signUp = async ({ password, ...userData }: SignUpParams) => {
+  const { firstName, lastName, email } = userData;
   let newUserAccount;
 
   try {
