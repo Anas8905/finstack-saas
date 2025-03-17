@@ -41,20 +41,25 @@ export const signIn = async ({ email, password }: signInProps) => {
     const { account } = await createAdminClient();
     const session = await account.createEmailPasswordSession(email, password);
 
-    cookies().set("appwrite-session", session.secret, {
+    (await cookies()).set("appwrite-session", session.secret, {
       path: "/",
       httpOnly: true,
       sameSite: "strict",
       secure: true,
     });
+    
     const user = await getUserInfo({ userId: session.userId });
     return parseStringify(user);
+    //return await getUserInfo({ userId: session.userId });
+
   } catch (error) {
     console.error("Error", error);
   }
 };
 
 export const signUp = async ({ password, ...userData }: SignUpParams) => {
+  //whats the difference between ({ password, ...userData }: SignUpParams) and (userData: SignUpParams)? 
+
   const { firstName, lastName, email } = userData;
   let newUserAccount;
 
@@ -94,7 +99,7 @@ export const signUp = async ({ password, ...userData }: SignUpParams) => {
       }
     );
 
-    cookies().set("appwrite-session", session.secret, {
+    (await cookies()).set("appwrite-session", session.secret, {
       path: "/",
       httpOnly: true,
       sameSite: "strict",
@@ -124,13 +129,17 @@ export async function getLoggedInUser() {
 export const logOutAccount = async () => {
   try {
     const { account } = await createSessionClient();
-    cookies().delete("appwrite-session");
+    (await cookies()).delete("appwrite-session");
     await account.deleteSession("current");
   } catch (error) {
     return null;
   }
 };
-
+// client_name: `${user.firstName} ${user.lastName}`,
+// products: ["auth", "transactions"] as Products[], // Add "transactions" to the products array
+// language: "en",
+// country_codes: ["US"] as CountryCode[],
+// update: { reauthorization_enabled: true }, // Enable reauthorization
 export const createLinkToken = async (user: User) => {
   try {
     const tokenParams = {
@@ -138,9 +147,10 @@ export const createLinkToken = async (user: User) => {
         client_user_id: user.$id,
       },
       client_name: `${user.firstName} ${user.lastName}`,
-      products: ["auth"] as Products[],
+      products: ["auth", "transactions"] as Products[], // Add "transactions" to the products array
       language: "en",
       country_codes: ["US"] as CountryCode[],
+      update: { reauthorization_enabled: true }, // Enable reauthorization
     };
 
     const response = await plaidClient.linkTokenCreate(tokenParams);
