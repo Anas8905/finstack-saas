@@ -2,12 +2,15 @@ import Image from "next/image";
 
 import { topCategoryStyles } from "@/constants";
 import { cn } from "@/lib/utils";
+import { Progress } from "@/components/ui/progress";
+ 
 
 const Category = ({ category }: CategoryProps) => {
   const {
     bg,
     circleBg,
     text: { main, count },
+    progress: { bg: progressBg, indicator },
     icon,
   } = topCategoryStyles[category.name as keyof typeof topCategoryStyles] ||
   topCategoryStyles.default;
@@ -22,6 +25,11 @@ const Category = ({ category }: CategoryProps) => {
           <h2 className={cn("font-medium", main)}>{category.name}</h2>
           <h3 className={cn("font-normal", count)}>{category.count}</h3>
         </div>
+        <Progress
+          value={(category.count / category.totalCount) * 100}
+          className={cn("h-2 w-full", progressBg)}
+          indicatorClassName={cn("h-2 w-full", indicator)}
+        />
       </div>
     </div>
   );
